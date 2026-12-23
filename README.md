@@ -97,6 +97,7 @@ I chose the levels being watched, such as 5% for Home Assistant, with the outcom
 ## Keeping it trustworthy
 
 - **Health checks:** each source has a refresh schedule, an age limit and a delay for new records, so a release that’s reverted and patched doesn’t count. If a refresh fails, the page shows which decisions depend on it and how to fix it.
+- **Upcoming work (Tidewell only):** shows every idea that’s ready to build next to the people free to do it, by role. Turn ideas in or out to see what fits, who keeps waiting and which team would get several changes at once. Work with too little history to estimate is counted apart. The app doesn’t rank the ideas or give them a score. The seven real projects don’t publish hours or team capacity, so they don’t have this page.
 - **Review dates:** the 30-day check starts when people get the feature, not when it was decided. A decision to build starts with an expected release date, taken from the middle of at least three similar projects. If that date passes, the app asks whether it’s out. A late release moves the check with it.
 - **Current demand:** only requests and votes from the last 12 months can meet the threshold. If an idea has enough demand only because of older votes, the app says to check the need is still there before building. When a source doesn’t date its votes, the app says so.
 - **Controls:** each team sets how much demand is enough to build, such as 1 large account or 5 of any size. Before a change is saved, the app shows which requests it would affect.
@@ -110,12 +111,13 @@ The goal is to supplement leaders’ judgment, not replace it.
 | Check | Status on December 23, 2026 |
 | --- | --- |
 | The path changes sensibly as answers change, and can be “build” | Passes in automated tests on the 46 prepared ideas |
+| Work without an estimate is never reported as fitting | Passes in automated tests |
 | Checks count from release, and a late release moves them | Passes in automated tests |
 | Old votes alone never lead to building | Passes in automated tests |
 | Estimates match the records behind them, and stop below three similar projects | Passes in automated tests. Tidewell’s effort numbers are made up |
 | Invented sources and altered quotes are dropped | Passes in automated tests |
 | Old, failed and held-back data are handled correctly | Passes in automated tests, with simulated failures |
-| Every screen works from phone to desktop | 184 screens pass at eight simulated sizes, not yet on physical devices |
+| Every screen works from phone to desktop | 187 screens pass at eight simulated sizes, not yet on physical devices |
 | AI finds the right evidence for a brand-new request | Not tested |
 
 **Pending build:** live connections to company tools, scheduled refreshes, shared workspaces, real accounts and alerts outside the app.

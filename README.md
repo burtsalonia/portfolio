@@ -30,7 +30,8 @@ Picture a product with five overview dashboards. People skip them, open the deta
 3. **Get a path forward first.** Use what exists, improve it, build small, test first, learn more, or keep an earlier decision. The path is at the top of the page, with next steps, what the numbers mean and what happens either way.
 4. **Answer a question if it helps.** Questions are optional, and only ones that could change the path are asked.
 5. **Check the evidence.** Below the path: what was decided before, how many customers ask and how often, and how much current tools are used.
-6. **Save it and keep watching.** When current data crosses the goal or threshold a decision depends on, the decision is flagged.
+6. **See what it would take.** The path shows a range for effort, cost, time and staffing, based on what similar past projects really took. With fewer than three similar projects, it says there isn’t enough history.
+7. **Save it and keep watching.** When current data crosses the goal or threshold a decision depends on, the decision is flagged.
 
 Fixed rules do the counting and choose the path. AI is used only to read a request and find related evidence, and any quote that doesn’t match its source word for word is dropped. **This public copy doesn’t call an AI model.** Its sample workspaces offer 34 ideas with readings prepared in advance, and there’s no box for typing your own. If you import your own data, you can type a request, but it’s only matched by shared words, so results are rougher.
 
@@ -60,6 +61,8 @@ One workspace is a fictional booking company with made-up people and data. The o
 - **Homebrew, published install counts:** it stopped making ready-made packages for Intel Macs in September 2026, and people still ask for them back. Intel Macs fell from 40% of installs in July 2023 to 11% now, so that decision is still valid.
 - **Mastodon, clear reasons but no feature usage:** it refused quote posts in 2018 because people used them to pile on. In 2025 it built them, with controls that answer that worry.
 
+These projects don’t publish hours or costs, so their estimates count merged code changes, contributors and weeks from GitHub instead. Four of their 16 prepared ideas have enough similar work to estimate. The other 12 say they don’t.
+
 I chose the levels being watched, such as 5% for Home Assistant, with the outcome already known. Requests and reasons are summaries that link to their sources. Reasons the projects didn’t state are marked “Inferred.”
 
 ## Keeping it trustworthy
@@ -76,6 +79,7 @@ The goal is to supplement leaders’ judgment, not replace it.
 | Check | Status on December 23, 2026 |
 | --- | --- |
 | The path changes sensibly as answers change, and can be “build” | Passes in automated tests on the 34 prepared ideas |
+| Estimates match the records behind them, and stop below three similar projects | Passes in automated tests. Tidewell’s effort numbers are made up |
 | Invented sources and altered quotes are dropped | Passes in automated tests |
 | Old, failed and held-back data are handled correctly | Passes in automated tests, with simulated failures |
 | Every screen works from phone to desktop | 131 screens pass at eight simulated sizes, not yet on physical devices |
@@ -87,6 +91,7 @@ The goal is to supplement leaders’ judgment, not replace it.
 
 - **An export alone isn’t a sign of unmet need.** It could be routine reporting. It should count as a workaround only when people do extra work on it, such as matching rows by hand.
 - **One large account or five of any size is enough demand to build.** That’s a starting judgment, not data, and each team can change it.
+- **Three similar projects are enough for a rough range.** Three is a starting judgment too. The range shows what past work took and doesn’t adjust for a new team or tool.
 - **A path is easier to accept than a “no.”** If the app still feels like a gatekeeper, product leaders will go around it.
 - **One number can tell you whether a decision still holds.** Some decisions rest on several reasons, and this version watches only one.
 

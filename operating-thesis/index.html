@@ -185,8 +185,13 @@ dialog.princ::backdrop{background:rgba(0,0,0,.45)}
 /* The log scrolls inside its own box, so the question stays in view */
 .log ol{max-height:min(68vh,620px);overflow-y:auto;overscroll-behavior:auto;padding-right:10px;scrollbar-width:thin;border-bottom:1px solid var(--line)}.log ol:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:980px){.log ol{max-height:44vh}}
-.pcard{cursor:default;grid-template-rows:auto auto 1fr auto}.modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.modes .btn{margin:0;min-height:44px}
-.given{margin:0;padding-left:18px;font-size:14px}.given li{border:0!important;padding:2px 0!important;background:none!important}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.modes .btn{margin:0;min-height:44px}
+.touring{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.brief h2:focus{outline:0}
+.pcard.try{grid-column:1/-1;border:2px solid var(--accent);grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 20px;margin:14px 0}.try .trytext{display:grid;gap:4px}.try .tag{font:700 12px var(--mono);color:var(--accent);border:1px solid var(--accent);padding:6px 10px}
+.tlist{list-style:none;margin:0;padding:0;font-size:14px}.tlist li{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-top:1px solid var(--line);align-items:baseline}.tlist em{font-style:normal}
+.twrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line)}.ttbl{width:100%;border-collapse:collapse;font-size:13.5px}.ttbl th,.ttbl td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top;font-weight:400}.ttbl tr:last-child>*{border-bottom:0}.ttbl thead th{font-weight:700}.ttbl .v0{color:var(--bad)}.ttbl .v1{color:var(--mute)}.ttbl .v2{font-weight:700}
+@media(max-width:680px){.touring{grid-template-columns:minmax(0,1fr)}.touring .stagecol{order:-1}}
+@media(max-width:480px){.pcard.try{grid-template-columns:minmax(0,1fr);justify-items:start}.tlist li{grid-template-columns:84px minmax(0,1fr)}.tlist em{grid-column:2}.ttbl{font-size:12px}.ttbl th,.ttbl td{padding:7px 5px}}
 a.btn{display:inline-block;text-decoration:none}#cmp{scroll-margin-top:16px}
 .mcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;padding:14px}.mean h4{margin:0 0 6px;font-size:15px}.mean p{margin:0 0 10px;font-size:14.5px}.mean ul{margin:0 0 10px;padding-left:18px;font-size:14.5px}.mean li{margin-bottom:8px}.mean .why{color:var(--mute);font-size:13px}
 @media(max-width:900px){.mcols{grid-template-columns:minmax(0,1fr);gap:12px}}
@@ -258,7 +263,7 @@ const STATUS={2:"Sharp edge",1:"Soft edge",0:"Soft edge"};
 const D=t=>t===2?2:1; // display tier: sharp or soft
 // option: [text, tier (2 best, 1 partial, 0 weak), pro, con]
 const PROBLEMS=[
-{id:"blame",level:1,levelName:"Straightforward",title:"The Blame Triangle",brief:"Customer complaints doubled after a process change, and three teams blame each other.",short:[0,4],
+{id:"blame",level:1,levelName:"Straightforward",title:"The Blame Triangle",brief:"Customer complaints doubled after a process change, and three teams blame each other.",
  facets:[
   {q:"Before touching anything, what do you want to know first?",o:[["What the process change was meant to improve",2,"Defines what 'fixed' looks like.","Takes a conversation before any action."],["What customers are complaining about most",1,"Starts from real impact.","Shows the symptom, not why the change was made."],["What else changed in the same few weeks",0,"Rules out a coincidence.","Widens the search before you know the goal."]],find:"The change was meant to speed up order approvals."},
   {q:"Who do you talk to first?",o:[["The people closest to the orders",2,"The frontline sees the break first.","More conversations to schedule."],["The three team leads, together in one room",1,"Gets the disagreement into the open fast.","Leads summarize, so the daily details get lost."],["The sponsor who asked for the change",0,"Knows the goal and can clear the way.","Rarely sees where the work breaks."]],find:"Reps say approved orders arrive without the customer's notes."},
@@ -271,7 +276,7 @@ const PROBLEMS=[
   {id:"b",name:"Add a manual notes check",slot:"tri",desc:"Approvers check each order for customer notes and ask Sales for any that are missing.",scale:[1,1,1,1,1,1],fit:"Wrong shape",pro:"Can start right away, with no code.",con:"Relies on people catching every gap at the busiest time of year.",why:"Eases complaints now, but the handoff still drops notes.",pts:[2,2,1,1,2],when:"peak season were a week away. It would be a bridge to the lasting fix",by:[["Can start this week.","Slows every approval until a lasting fix lands."],["No new spending.","The cost shows up as staff time."],["Needs no engineers.","Adds a step for Approvals just as orders peak."],["Leaves the approval tool and its audit trail alone.","A missed note still reaches the customer, and nothing flags it."],["Can stop at any time.","Temporary checks tend to become permanent."]]},
   {id:"c",name:"Merge the two systems",slot:"big",desc:"Move approvals into the order system, so there's no handoff to lose notes in.",scale:[1.4,1.6,1.8,1.95,2.05,2.15],fit:"Too big",pro:"Removes the handoff for good.",con:"Months of work, landing in peak season.",why:"A strong long-term answer, but far bigger than this problem needs now.",pts:[0,0,0,1,1],when:"peak season were over and more than one handoff were failing",by:[["Ends the problem permanently once it's done.","Can't land before peak season."],["One less tool to pay for later.","Needs migration budget you don't have."],["One system is simpler to look after.","Two engineers can't run a migration and keep orders moving."],["One record per order would be easier to audit.","The audit trail is exposed during the move."],["The old tool could run beside it for a while.","Undoing a migration is close to doing a second one."]]}],
  root:"Notes are dropped at the Sales → Approvals handoff, raising complaints on approval-path orders.",cons:[["Time","Peak season starts in 6 weeks.","Merging the systems can't land in time."],["Cost","No new budget this quarter.","A merge needs budget we don't have."],["Capacity","Two engineers are available.","The handoff fix fits two engineers only if scoped to the notes."],["Risk","Approvals must stay auditable.","Ripping out the approval tool risks the audit trail."],["Reversibility","Prefer changes we can roll back.","A field mapping rolls back. A migration doesn't."]],rec:"Fix the Sales → Approvals handoff so customer notes carry into approvals. Ship in 6 weeks with two engineers, behind a rollback switch. Defer reporting cleanup to phase 2. Success: complaints on approval-path orders back to baseline within 30 days."},
-{id:"report",level:2,levelName:"Nuanced",title:"The 98% Report",brief:"A new dashboard says on-time delivery is 98%. Customers and Sales say orders are late.",short:[0,3],
+{id:"report",level:2,levelName:"Nuanced",title:"The 98% Report",brief:"A new dashboard says on-time delivery is 98%. Customers and Sales say orders are late.",
  facets:[
   {q:"What's your first question?",o:[["What 'on time' means to the customer",2,"Sets the outcome to measure against.","Can surface disagreement between teams."],["How the dashboard calculates 98%",1,"Shows exactly what's counted.","Explains the number, not what it should measure."],["How late the late orders really are, in days",0,"Sizes the problem quickly.","You can't call an order late until 'on time' is defined."]],find:"The business promises delivery by the date quoted at order."},
   {q:"Who do you need in the room?",o:[["Sales, the warehouse and whoever defined the metric",2,"Reveals the different definitions in play.","A harder meeting to run."],["The analyst who built the dashboard",1,"Knows the logic better than anyone.","May not know how the business reads it."],["The customers who complained the most this month",0,"Confirms the pain firsthand.","Can't explain why the number says otherwise."]],find:"The analyst measured 'shipped on time'. Sales promises 'arrives on time'."},
@@ -284,7 +289,7 @@ const PROBLEMS=[
   {id:"b",name:"Rebuild delivery reporting",slot:"big",desc:"Track every order from promise to arrival in a new reporting system.",scale:[1.4,1.65,1.8,1.95,2,2.1],fit:"Too big",pro:"Fixes this number and others like it.",con:"Takes months, when the data you need already exists.",why:"Solves more than this problem, at a cost this one doesn't justify.",pts:[0,0,0,1,1],when:"several metrics had the same flaw and there were budget to fix them together",by:[["Would answer questions beyond this one.","Can't give leadership an answer this month."],["Could replace older reports over time.","There's no tools budget for it."],["The analysts would know the data end to end.","Two analysts can't build it and keep reports running."],["Every metric would get a clear definition.","Changes every number at once, including the one bonuses use."],["The old dashboard could run beside it.","Two sets of numbers would compete for months."]]},
   {id:"c",name:"Redefine the metric",slot:"box",desc:"Measure arrival against the promised date using the carrier feed; keep 'shipped' as a second line.",best:true,scale:[1,1,1,1,1,1],fit:"Perfect fit",pro:"Uses existing data and is reversible.",con:"Bonus conversations get harder.",why:"Uses data we have, fits two analysts, and keeping the old line makes it reversible.",by:[["One metric can change within the month.","Agreeing on the definition may take longer than the work."],["The carrier feed is already paid for.","Checking the data takes analyst time."],["Two analysts can rebuild one metric.","Other report requests wait."],["Gives the number an owner and a written definition.","The score will drop, and bonuses may drop with it."],["'Shipped on time' stays as a second line.","Once people see the lower number, trust takes time to rebuild."]]}],
  root:"The metric measures 'shipped', not 'arrived', so carrier pickup delays hide inside the 98%.",cons:[["Time","Leadership wants an answer this month.","A new reporting system can't land this month. A metric change can."],["Cost","No new tools budget.","The carrier feed is already paid for."],["Capacity","Two analysts are available.","Redefining one metric fits two analysts."],["Risk","Bonuses depend on this number.","The change needs an owner and a clear note on what changed."],["Reversibility","Keep the old view available.","Keeping 'shipped' as a second line makes it reversible."]],rec:"Redefine on-time as 'arrived by the promised date' using the existing carrier feed, owned by Operations. Keep 'shipped on time' as a second line for one quarter. Success: dashboard and customer reports agree within 2 points."},
-{id:"patchwork",level:3,levelName:"Complex",title:"The Patchwork Process",brief:"Onboarding a new customer runs through five tools: CRM, spreadsheets, email, a ticketing tool and billing. Steps get done twice or skipped, and leadership wants one process.",short:[1,4],
+{id:"patchwork",level:3,levelName:"Complex",title:"The Patchwork Process",brief:"Onboarding a new customer runs through five tools: CRM, spreadsheets, email, a ticketing tool and billing. Steps get done twice or skipped, and leadership wants one process.",
  facets:[
   {q:"What do you pin down first?",o:[["What a finished onboarding has to deliver",2,"Gives every step and tool a purpose to serve.","Needs agreement from several teams."],["Which steps cause the most rework",1,"Finds waste you can see.","You can't tell waste from need without the goal."],["What leadership means by 'one process'",0,"Clarifies the request.","Tells you what they asked for, not what customers need."]],find:"Finished means: account live, billing set up, first order shipped."},
   {q:"Who do you involve?",o:[["One person from each step, plus an owner",2,"Covers every handoff and gives the process an owner.","A bigger group to coordinate."],["The strongest user of each of the five tools",1,"They know the tools deeply.","Tool experts don't always see the whole flow."],["The person who has run the most onboardings",0,"Has seen the most go wrong.","Gives one view of a process five teams share."]],find:"Five teams touch onboarding. None owns it end to end."},
@@ -297,7 +302,7 @@ const PROBLEMS=[
   {id:"b",name:"Define the process, then connect the tools",slot:"box",desc:"Name an owner, define each step's 'done' signal, and pass data between the existing tools. Retire spreadsheets later.",best:true,scale:[1.08,1.04,0.9,0.9,0.9,0.9],shrinkAt:2,fit:"Shrink to fit",pro:"Works with locked-in tools and today's budget.",con:"Retiring the spreadsheets waits for phase 2.",why:"Fits once tool consolidation moves to phase 2.",by:[["Naming an owner and 'done' signals can start now.","Connecting the tools takes most of the quarter."],["Uses the tools you already have.","The spreadsheets stay for now."],["One analyst can define the steps and make a few connections.","Only if the work stays at three tools."],["Billing stays the system of record.","Each connection has to be checked against billing."],["Clear steps and owners survive a tool change.","The connections would have to be rebuilt."]]},
   {id:"c",name:"Share one checklist",slot:"tri",desc:"Keep one checklist per customer that all five teams update.",scale:[1,1,1,1,1,1],fit:"Wrong shape",pro:"Quick to start, and everyone sees the same status.",con:"Details are still typed four times, and nobody owns the result.",why:"Shows progress, but leaves the retyping and the missing owner in place.",pts:[2,2,2,1,2],when:"an owner couldn't be named yet and teams needed something this month",by:[["Could be in use within weeks.","Shows the waits without shortening them."],["Needs nothing new.","Adds one more place to keep up to date."],["One analyst can run it.","Depends on five teams remembering to update it."],["Doesn't touch billing.","A missed update looks the same as a missed step."],["Easy to change or drop.","Leaves nothing lasting behind if you do."]]}],
  root:"No one owns onboarding end to end, steps have no 'done' signal, and customer data is re-entered across tools.",cons:[["Time","Leadership wants improvement this quarter.","A new tool can't be chosen, bought and in use this quarter."],["Cost","No new software budget.","Connecting existing tools fits. A new one doesn't."],["Capacity","One ops analyst is available.","One analyst can define steps and set up a few connections, not replace five tools."],["Risk","Billing can't break.","Billing must stay the system of record for payment details."],["Reversibility","Tools may change in two years.","Clear steps and owners survive any future tool change."]],rec:"Name an onboarding owner. Define each step's 'done' signal and handoff. Connect CRM, ticketing and billing so customer details are entered once. Move spreadsheet retirement to phase 2. Success: onboarding under 12 days, with the address entered once."},
-{id:"golive",level:3,levelName:"Messy",title:"The Endless Go-Live",brief:"A customer go-live is 3 weeks out. They keep adding 'small' requests, the team is working late, and the account lead says yes to everything.",short:[0,4],
+{id:"golive",level:3,levelName:"Messy",title:"The Endless Go-Live",brief:"A customer go-live is 3 weeks out. They keep adding 'small' requests, the team is working late, and the account lead says yes to everything.",
  facets:[
   {q:"What do you need to understand first?",o:[["What the customer needs on day one",2,"Creates the yardstick for every request.","The customer may resist narrowing day one."],["Why the customer keeps adding requests",1,"Uncovers their worries.","Gives you no way to judge a single request."],["How much work is left before go-live",0,"Shows how tight the date is.","Counts all work the same, needed or not."]],find:"Day one needs receiving, picking and shipping. Most new requests are reporting tweaks."},
   {q:"Who do you need to find?",o:[["Whoever has the authority to approve changes",2,"Gives scope an owner.","May mean escalating to the customer."],["The account lead, to slow the flow of requests",1,"Acts at the point where requests come in.","The lead may not own scope."],["The team, to hear what's slowing them down",0,"They know the work best.","They feel the pressure but can't stop the requests."]],find:"No one owns scope. The contract names a customer sponsor who's never been asked."},
@@ -322,32 +327,30 @@ let done=store.get(),P=null,st=null;
 
 function pick(){
   $("picker").hidden=false;$("game").hidden=true;$("end").hidden=true;$("cmp").innerHTML="";
-  $("pbar").innerHTML=`<b>Choose a case</b><span>Four fictional problems, from straightforward to messy. Play the short version or the full one.</span>`;
-  $("cards").innerHTML=PROBLEMS.map((p,k)=>`<article class="pcard"><span class="diff">${[1,2,3].map(n=>`<i class="${n<=p.level?"on":""}"></i>`).join("")} ${p.levelName}</span><h3>${p.title}</h3><p>${p.brief}</p>${done[p.id]!=null?`<span class="best">Your best: ${done[p.id]} / 6 sharp</span>`:""}<div class="modes"><button class="btn" data-k="${k}" data-short="1" aria-label="${p.title}, short: 3 decisions">Short: 3 decisions</button><button class="btn ghost" data-k="${k}" aria-label="${p.title}, full: 12 decisions">Full: 12 decisions</button></div></article>`).join("");
-  $("cards").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>start(+b.dataset.k,!!b.dataset.short));
+  $("pbar").innerHTML=`<b>Choose a case</b><span>Four fictional problems, from straightforward to messy. Each has 12 decisions.</span>`;
+  $("cards").innerHTML=`<button class="pcard try" id="try"><span class="tag">Try this first</span><span class="trytext"><h3>See how it works</h3><p>A five-step walkthrough of one case. Watch the shape form, the limits test each option and the scoring pick a leader. No decisions to make.</p></span></button>`+
+    PROBLEMS.map((p,k)=>`<button class="pcard" data-k="${k}"><span class="diff">${[1,2,3].map(n=>`<i class="${n<=p.level?"on":""}"></i>`).join("")} ${p.levelName}</span><h3>${p.title}</h3><p>${p.brief}</p>${done[p.id]!=null?`<span class="best">Your best: ${done[p.id]} / 6 sharp</span>`:""}</button>`).join("");
+  $("cards").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>start(+b.dataset.k));$("try").onclick=()=>start(0,true);
   st=null;progress();mechRender();
 }
-function start(k,short){
+function start(k,tour){
   P=PROBLEMS[k];
-  const seq=short?P.short:[0,1,2,3,4,5];
-  st={short:!!short,seq,n:0,stage:0,i:seq[0],tier:[0,1,2,3,4,5].map(i=>seq.includes(i)?-1:2),answers:[],r:-1,picks:[],final:null,view:null,compare:false};
+  st={tour:!!tour,stage:0,i:0,tier:[-1,-1,-1,-1,-1,-1],answers:[],r:-1,picks:[],final:null,view:null,compare:false};
   $("picker").hidden=true;$("game").hidden=false;$("end").hidden=true;$("cmp").innerHTML="";
-  $("pbar").innerHTML=`<b>Case · ${P.levelName}${st.short?" · Short":""}</b><span>${P.brief}</span><button class="linkbtn" id="chg">Change problem</button>`;
+  $("pbar").innerHTML=`<b>${st.tour?"Walkthrough":`Case · ${P.levelName}`}</b><span>${P.brief}</span><button class="linkbtn" id="chg">${st.tour?"Skip to the cases":"Change problem"}</button>`;
   $("chg").onclick=pick;
   $("log").innerHTML=`<li class="empty">Each step's edge, your choice and its tradeoffs land here.</li>`;
-  if(st.short)addLog("Already known","4 sharp",givenList());
+  document.querySelector(".log").hidden=st.tour;$("game").classList.toggle("touring",st.tour);
   $("stage-lab").textContent="The problem space";
   G&&G.reset();dispatchEvent(new Event("resize"));
-  progress();renderBrief();panel();
+  progress();panel();if(st.tour)tourStep(0);else renderBrief();
 }
 // how many constraints are applied to the slots right now
 const answered=()=>st.answers.filter(x=>x!=null).length;
-// In a short case, four edges are already worked out and two are left to the player.
-const givenList=()=>`<ul class="given">${KEYS.map((k,i)=>st.seq.includes(i)?"":`<li><b>${k}.</b> ${P.facets[i].find}</li>`).join("")}</ul>`;
 function stepNow(){if(!st||st.stage===0)return 0;if(st.stage===1)return st.r<0?0:st.r+1;return 5}
 function tally(){const c={};P.options.forEach(o=>c[o.id]=0);st.picks.forEach(id=>c[id]++);return c}
 function progress(){
-  const p=!st?[0,0,0]:[st.stage>0?1:answered()/st.seq.length, st.stage>1?1:st.stage===1?st.picks.length/5:0, st.final?1:0];
+  const p=!st?[0,0,0]:[st.stage>0?1:answered()/6, st.stage>1?1:st.stage===1?st.picks.length/5:0, st.final?1:0];
   document.querySelectorAll("#stages li").forEach((li,k)=>{li.querySelector("i").style.width=(p[k]*100)+"%";
     li.classList.toggle("on",!!st&&k===st.stage);li.classList.toggle("done",p[k]>=1)});
 }
@@ -384,8 +387,8 @@ function renderBrief(){
   const b=$("brief");
   if(st.stage===0){
     const f=P.facets[st.i];
-    $("brief-lab").textContent=`Understand · ${st.n+1} of ${st.seq.length} · ${KEYS[st.i]}`;
-    b.innerHTML=`<h2>${f.q}</h2><p class="mentor">${st.n?"Keep circling. Next edge: "+KEYS[st.i].toLowerCase()+".":st.short?"I've worked out four edges. You take the two that matter most here, then make the call.":"We don't solve yet. We circle the problem until it has a shape. Every answer forms one edge."}</p>${st.short&&!st.n?`<div class="card" style="margin:0 0 14px"><p class="st sx">What we know so far</p>${givenList()}</div>`:""}
+    $("brief-lab").textContent=`Understand · ${st.i+1} of 6 · ${KEYS[st.i]}`;
+    b.innerHTML=`<h2>${f.q}</h2><p class="mentor">${st.i?"Keep circling. Next edge: "+KEYS[st.i].toLowerCase()+".":"We don't solve yet. We circle the problem until it has a shape. Every answer forms one edge."}</p>
     <div class="opts">${shuffle(f.o.map((o,k)=>[o,k])).map(([o,k],n)=>`<button class="opt" data-k="${k}" aria-pressed="false"><span class="k">${"ABC"[n]}</span><span>${o[0]}</span></button>`).join("")}</div><div id="fbx"></div>`;
     b.querySelectorAll(".opt").forEach(o=>o.onclick=()=>answer(+o.dataset.k,o));
   } else if(st.stage===1&&st.r<0){
@@ -404,8 +407,7 @@ function renderBrief(){
   } else if(!st.final){
     const c=tally(),ranked=P.options.slice().sort((a,b)=>c[b.id]-c[a.id]);
     $("brief-lab").textContent="Decide";
-    b.innerHTML=st.short?`<h2>Make the call.</h2><p class="mentor">${P.root} Any option has to work within these limits.</p>
-    <div class="card" style="margin:0 0 14px"><div class="pc" style="grid-template-columns:96px 1fr">${P.cons.map(c=>`<b>${c[0]}</b><span>${c[1]}</span>`).join("")}</div></div>`+optBtns(P.options,o=>`<b>${o.name}.</b> ${o.desc}`):`<h2>Five rounds in. Here's how often you used each option.</h2>
+    b.innerHTML=`<h2>Five rounds in. Here's how often you used each option.</h2>
     <div class="score" style="grid-template-columns:repeat(3,1fr)">${ranked.map(o=>`<div><b>${c[o.id]}</b><span>${o.name}</span></div>`).join("")}</div>
     <p class="mentor" style="margin-top:14px">An option can win a round and still fail the case. Pick the one you'd stand behind under all five limits.</p>`+
       optBtns(P.options,o=>`<b>${o.name}</b> · used ${c[o.id]} of 5`);
@@ -424,14 +426,13 @@ function answer(k,el){
   $("fbx").innerHTML=card;
   addLog(key,`<span class="st s${D(tier)}">${STATUS[tier]}</span>`,`<p style="margin:0 0 4px">Finding: ${f.find}</p>${card}`);
   progress();panel();
-  const more=st.n<st.seq.length-1;
-  next(more?"Next edge →":st.short?"Make the call →":"Land the shape →",()=>{if(more){st.i=st.seq[++st.n];panel();renderBrief()}else land()});
+  const more=st.i<5;
+  next(more?"Next edge →":"Land the shape →",()=>{if(more){st.i++;panel();renderBrief()}else land()});
 }
 function land(){
-  const t=st.seq.map(i=>st.tier[i]);st.score={s:t.filter(v=>v===2).length,r:t.filter(v=>v!==2).length};
+  const t=st.tier;st.score={s:t.filter(v=>v===2).length,r:t.filter(v=>v!==2).length};
   addLog("Shape landed",`${st.score.s} sharp`,`<p style="margin:0">${st.score.s} sharp · ${st.score.r} soft. ${P.root}</p>`);
   G&&G.land();
-  if(st.short){st.stage=2;st.r=4;st.view=P.options[0].id;$("stage-lab").textContent="Fit the shape into a slot";progress();panel();renderBrief();return}
   $("stage-lab").textContent="Landing: the problem's final shape";
   $("brief-lab").textContent="Analysis complete";
   $("brief").innerHTML=`<h2>The shape has landed.</h2><p class="mentor">This is the problem as you understand it. Sharp edges are parts you understand well. Soft edges are parts you understood only partly, and any solution has to allow for them.</p><button class="btn" id="go">See the constraints →</button>`;
@@ -455,47 +456,72 @@ function finalCall(id,el){
 }
 function finish(){
   const sc=st.score,fo=P.options.find(x=>x.id===st.final);
-  if(!st.short&&(done[P.id]==null||sc.s>done[P.id])){done[P.id]=sc.s;store.set(done)}
+  if(done[P.id]==null||sc.s>done[P.id]){done[P.id]=sc.s;store.set(done)}
   $("brief-lab").textContent="Case closed";
   $("brief").innerHTML=`<h2>Case closed.</h2>
    <div class="score" style="grid-template-columns:1fr 1fr"><div><b>${sc.s}</b><span>Sharp edges</span></div><div><b>${sc.r}</b><span>Soft edges</span></div></div>
    <p class="mentor" style="margin-top:14px"><b>${gist()}</b></p>
    <a class="btn" href="#cmp" id="seecmp">What the difference means ↓</a><br>
-   ${st.short?`<button class="btn ghost" id="full">Play the full case</button> `:""}<button class="btn ghost" id="other">Try another problem</button> <button class="btn ghost" id="again">Replay</button>`;
-  $("other").onclick=pick;$("again").onclick=()=>start(PROBLEMS.indexOf(P),st.short);
-  if(st.short)$("full").onclick=()=>start(PROBLEMS.indexOf(P));
+   <button class="btn ghost" id="other">Try another problem</button> <button class="btn ghost" id="again">Replay</button>`;
+  $("other").onclick=pick;$("again").onclick=()=>start(PROBLEMS.indexOf(P));
   $("seecmp").focus({preventScroll:true});showCompare();
   const T=[["01","Alignment is not accountability","Clear decision rights and trustworthy information beat more meetings."],["02","Architecture must serve the organization","Weigh options against needs, capacity, cost and recovery."],["03","Understand the intent. Trace the system.","Know why a process exists before changing it."],["04","Build for the life of the system","When speed and reliability conflict, choose reliability."],["05","Technical correctness is not operational success","Validate the workflow and the outcome promised."],["06","Align on the outcome. Challenge the approach.","Make the tradeoff explicit."]];
   $("end").hidden=false;$("end").innerHTML=T.map(p=>`<div><span class="n">${p[0]}</span><h3>${p[1]}</h3><p>${p[2]}</p></div>`).join("");
 }
+/* ---------- walkthrough: one case, already played ---------- */
+// Data is left rounded on purpose, so the scoring step has something to show.
+const TOUR={answers:[0,0,0,1,0,0],picks:["a","a","a","a","a"],final:"a"};
+function tourStep(n){
+  const b=$("brief"),best=bestOpt(),edge=i=>{const t=P.facets[i].o[TOUR.answers[i]][1];st.answers[i]=TOUR.answers[i];st.tier[i]=t};
+  clearInterval(st.timer);st.step=n;st.compare=n===4;
+  // Set everything from the step number, so Back works the same as Next.
+  st.stage=n<2?0:n<4?1:2;st.r=n<2?-1:4;st.picks=n<2?[]:TOUR.picks.slice();st.final=n===4?TOUR.final:null;st.view=n<2?null:best.id;
+  const says=[
+   ["Six questions give the problem a shape.",`<p class="mentor">Each case starts with six questions, one per edge. A strong question makes a sharp edge. A partial one leaves it rounded.</p><ul class="tlist">${KEYS.map((k,i)=>{const o=P.facets[i].o[TOUR.answers[i]];return `<li><b>${k}</b><span>${o[0]}</span><em class="st s${D(o[1])}">${STATUS[o[1]]}</em></li>`}).join("")}</ul>`],
+   ["The shape shows what you understand.",`<p class="mentor">Five edges are sharp. Data is rounded, because weekly totals confirm the spike but can't show which orders are affected.</p><div class="card"><p class="st sx">What the six answers point to</p><p>${P.root}</p></div>`],
+   ["Five limits test each option.",`<p class="mentor">Next come five rounds, one per limit. You pick the option that holds up best in each, and get its pros and cons for that limit.</p><div class="twrap" tabindex="0" role="region" aria-label="How each option does under each limit"><table class="ttbl"><thead><tr><th></th>${P.options.map(o=>`<th>${o.name}</th>`).join("")}</tr></thead><tbody>${P.cons.map((c,k)=>`<tr><th>${c[0]}</th>${P.options.map(o=>{const v=basePts(o,k);return `<td class="v${v}">${["Breaks","Strained","Fits"][v]}</td>`}).join("")}</tr>`).join("")}</tbody></table></div>`],
+   ["The scoring weighs fit against understanding.",`<p class="mentor">An option earns up to 2 points per limit, plus points for meeting the goal. That total is then cut if it relies on a rounded edge.</p><div class="twrap" tabindex="0" role="region" aria-label="Score for each option"><table class="ttbl"><thead><tr><th>Option</th><th>Points</th><th>Understood</th><th>Total</th></tr></thead><tbody>${scoreRows(5).map(x=>`<tr><th>${x.o.name}</th><td>${x.raw}</td><td>${pct(x.u)}</td><td><b>${x.total}</b></td></tr>`).join("")}</tbody></table></div><p class="mentor" style="margin-top:12px">${best.name} relies on Data, so the rounded edge lowers its score. The Mechanics button at the top opens the full model, where you can change any number.</p>`],
+   ["You make the call, then compare.",`<p class="mentor">Here the call is <b>${best.name}</b>. ${best.why}</p><p class="mentor">Your shape then sits next to mine, with an explanation of what the difference means. In this one, only Data differs, so I'd check that before starting.</p>`]];
+  if(n===0){st.answers=[];st.tier=[-1,-1,-1,-1,-1,-1];G&&G.reset()}else for(let i=0;i<6;i++)edge(i);
+  $("brief-lab").textContent=`Walkthrough · ${n+1} of 5`;
+  $("stage-lab").textContent=["The problem space","Landing: the problem's final shape","Fit the shape into a slot","Fit the shape into a slot","This shape vs. Salonia's"][n];
+  b.innerHTML=`<h2 tabindex="-1">${says[n][0]}</h2>${says[n][1]}<div class="modes" style="margin-top:16px">${n?`<button class="btn ghost" id="tback">Back</button>`:""}${n<4?`<button class="btn" id="tnext">Next →</button>`:`<button class="btn" id="tplay">Play this case</button><button class="btn ghost" id="tpick">Pick another case</button>`}</div>`;
+  if(n===0){let i=0;const s=st,add=()=>{if(st!==s||s.step!==0)return clearInterval(s.timer);G&&G.focus(i);edge(i);progress();panel();if(++i>5)clearInterval(s.timer)};if(reduce)while(i<6)add();else{add();st.timer=setInterval(add,650)}}
+  else if(n===1&&G)G.land();
+  progress();panel();
+  if(n)$("tback").onclick=()=>tourStep(n-1);
+  if(n<4)$("tnext").onclick=()=>tourStep(n+1);else{$("tplay").onclick=()=>start(PROBLEMS.indexOf(P));$("tpick").onclick=pick}
+  b.querySelector("h2").focus({preventScroll:true});
+}
+
 /* ---------- what the difference means ---------- */
 // What a rounded edge puts at risk, whatever the case.
 const LEAVES={Intent:"The plan could work and still miss the goal.",People:"The plan could miss how the work really gets done.",Systems:"The cause could sit in a step nobody looked at.",Data:"You'd be acting on a pattern you haven't proven.",Handoffs:"The fix could land next to the break instead of on it.",Constraints:"A limit you didn't check could stop the plan late."};
 const list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a.at(-1);
-const softEdges=()=>st.seq.filter(i=>st.tier[i]<2),bestOpt=()=>P.options.find(x=>x.best),myCall=()=>P.options.find(x=>x.id===st.final);
+const softEdges=()=>[0,1,2,3,4,5].filter(i=>st.tier[i]<2),bestOpt=()=>P.options.find(x=>x.best),myCall=()=>P.options.find(x=>x.id===st.final);
 function gist(){
   const same=myCall()===bestOpt(),soft=softEdges().length;
   return same?(soft?"We made the same call, but I'd be surer of it.":"We made the same call, for the same reasons."):(soft?"We made different calls, and we see the problem differently.":"We see the problem the same way, but we made different calls.");
 }
 function meaning(){
-  const bo=bestOpt(),fo=myCall(),soft=softEdges(),names=soft.map(i=>KEYS[i]),n=st.seq.length;
+  const bo=bestOpt(),fo=myCall(),soft=softEdges(),names=soft.map(i=>KEYS[i]),n=6;
   const shape=soft.length?`<p>Your shape matches mine on ${n-soft.length} of the ${n} edges you worked. It's rounder on ${list(names)}. A rounded side is a part of the problem you'd still be guessing about.</p><ul>${soft.map(i=>{const f=P.facets[i],y=f.o[st.answers[i]];
       return `<li><b>${KEYS[i]}.</b> You went with “${y[0]}”. I'd go with “${f.o[0][0]}”, which leads to this: ${f.find} Without it: ${LEAVES[KEYS[i]].charAt(0).toLowerCase()+LEAVES[KEYS[i]].slice(1)}</li>`}).join("")}</ul>`
-    :`<p>Our shapes match on ${n===2?"both":`all ${n}`} edges you worked, so you'd start the solution knowing what I'd know.</p>`;
+    :`<p>Our shapes match on all ${n} edges you worked, so you'd start the solution knowing what I'd know.</p>`;
   const at=(o,v)=>P.cons.filter((c,k)=>basePts(o,k)===v).map(c=>c[0]),say=(o)=>[[2,"fits"],[1,"is strained on"],[0,"breaks on"]].filter(([v])=>at(o,v).length).map(([v,t])=>`${t} ${at(o,v).length===5?"all five limits":list(at(o,v))}`);
   const lean=relies(fo).filter(i=>soft.includes(i)).map(i=>KEYS[i]);
   const call=fo===bo?`<p>We both chose <b>${bo.name}</b>. ${bo.why}</p>`
     :`<p>You chose <b>${fo.name}</b>. It ${list(say(fo))}. ${fo.why}</p><p>I chose <b>${bo.name}</b>. It ${list(say(bo))}. The price: ${bo.con.charAt(0).toLowerCase()+bo.con.slice(1)}</p><p><b>When I'd make your call instead:</b> if ${fo.when}.</p>`;
   const next=lean.length?`Your call relies on ${list(lean)}, which ${lean.length>1?"are":"is"} still rounded. I'd settle ${lean.length>1?"those":"that"} before committing.`:fo===bo?"Everything your call relies on is sharp, so I'd start.":`Everything your call relies on is sharp, so the open question is the limits. ${at(fo,0).length?`I'd ask how you'd get past ${list(at(fo,0))}.`:"I'd ask what happens after the quick win."}`;
-  const picks=st.short?"":(()=>{const other=P.cons.map((c,k)=>[c[0],P.options.find(x=>x.id===st.picks[k]),k]).filter(x=>x[1]!==bo),fit=other.filter(x=>basePts(x[1],x[2])===2);
+  const picks=(()=>{const other=P.cons.map((c,k)=>[c[0],P.options.find(x=>x.id===st.picks[k]),k]).filter(x=>x[1]!==bo),fit=other.filter(x=>basePts(x[1],x[2])===2);
     return !other.length?`<p>You picked my option in all five rounds.</p>`:`<p>You picked something else in ${other.length} of 5 rounds: ${list(other.map(x=>x[0]))}. ${fit.length?`${fit.length===other.length?(fit.length>1?"Those picks fit when each limit stands alone.":"That pick fits when the limit stands alone."):`On ${list(fit.map(x=>x[0]))}, your pick fits when that limit stands alone.`} The final call has to hold under all five at once.`:"Those picks are strained or break there."}</p>`})();
   return `<section class="cmp mean" aria-labelledby="meanh"><h3 id="meanh">What the difference means</h3><div class="mcols"><div><h4>How we see the problem</h4>${shape}</div><div><h4>What we'd do about it</h4>${call}${picks}</div><div><h4>What I'd do next in your place</h4><p>${next}</p><p class="why">This is my judgment, not an answer key. Most of these choices are defensible.</p></div></div></section>`;
 }
 function showCompare(){
   st.compare=true;const bo=bestOpt(),fo=myCall();st.view=bo.id;
-  const rows=st.seq.map(i=>{const f=P.facets[i],mine=f.o[st.answers[i]],best=f.o[0];
+  const rows=P.facets.map((f,i)=>{const mine=f.o[st.answers[i]],best=f.o[0];
     return `<tr><td>${KEYS[i]}</td><td><span class="st s${D(mine[1])}">${STATUS[mine[1]]}</span><br>${mine[0]}${mine===best?"":`<div class="why">${mine[3]}</div>`}</td><td><span class="st s2">Sharp edge</span><br>${best[0]}<div class="why">${best[2]}</div></td></tr>`}).join("");
-  const rounds=st.short?"":`<tr class="dec"><td colspan="3"><b>Constraint rounds</b></td></tr>`+P.cons.map((c,r)=>{const y=P.options.find(x=>x.id===st.picks[r]);
+  const rounds=`<tr class="dec"><td colspan="3"><b>Constraint rounds</b></td></tr>`+P.cons.map((c,r)=>{const y=P.options.find(x=>x.id===st.picks[r]);
     return `<tr><td>${c[0]}</td><td>${y.name}<div class="why">${VERDICT[basePts(y,r)]}. ${y===bo?"":basePts(y,r)===2?y.by[r][0]:y.by[r][1]}</div></td><td>${bo.name}<div class="why">${c[2]}</div></td></tr>`}).join("");
   $("cmp").innerHTML=meaning()+`<section class="cmp"><h3>Your shape vs. mine</h3><div class="cmpw" tabindex="0" role="region" aria-label="Your answers next to Salonia's"><table><thead><tr><th>Step</th><th>Yours</th><th>Salonia's</th></tr></thead><tbody>${rows}${rounds}
       <tr class="dec"><td>Decision</td><td><b>${fo.name}</b> · ${fo.fit}<div class="why">${fo.why}</div></td><td><b>${bo.name}</b> · ${bo.fit}<div class="why">${bo.why}</div></td></tr>
@@ -560,7 +586,7 @@ function understanding(){let t=0;for(let i=0;i<6;i++)t+=inpVal(i)||0;return t}
 function profTable(){
   const u=understanding(),any=Object.keys(MECH.inp).some(k=>k.startsWith(P.id+"|"));
   $("proftbl").innerHTML=`<div class="prof">${KEYS.map((k,i)=>{const v=inpVal(i);return `<div><span>${k}</span>${v==null?"<b>–</b>":`<button class="cell${MECH.inp[P.id+"|"+i]!=null?" edited":""}" data-i="${i}" aria-label="${k} input ${v}. Click to change.">${v}</button>`}</div>`}).join("")}</div>
-    <p class="note" style="margin:8px 0 0">Understanding = ${u} of 6 = <b>${Math.round(u/6*100)}%</b>. ${answered()<st.seq.length?"Answered edges appear as you go. ":""}In the scorecard, a soft edge lowers only the options that rely on it.${any?` <button class="linkbtn dk" id="preset">Reset inputs</button>`:""}</p>`;
+    <p class="note" style="margin:8px 0 0">Understanding = ${u} of 6 = <b>${Math.round(u/6*100)}%</b>. ${answered()<6?"Answered edges appear as you go. ":""}In the scorecard, a soft edge lowers only the options that rely on it.${any?` <button class="linkbtn dk" id="preset">Reset inputs</button>`:""}</p>`;
   $("proftbl").querySelectorAll(".cell[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,v=inpVal(i);
     MECH.inp[P.id+"|"+i]=INP_STEPS[(INP_STEPS.indexOf(v)+1)%3];profTable();if($("scoretbl"))scoreTable();const n=$("proftbl").querySelector(`.cell[data-i="${i}"]`);n&&n.focus()});
   refreshConds();
@@ -576,7 +602,7 @@ function mechRender(){
   if(!st){box.hidden=false;box.innerHTML=`<p class="lab"><span>Mechanics · the scoring model behind this game</span><span class="stamp2">Illustrative · fictional data</span></p><div class="mcard"><p class="note">Pick a problem. This panel shows the scoring model behind the game. It fills in as you play: editable inputs during Understand, the weighted scorecard during the constraint rounds, and what has to be true for each option.</p></div>`;MECH.key="";return}
   box.hidden=false;
   const step=stepNow(),fin=st.final&&st.done;
-  const key=[P.id,st.short,st.stage,answered(),step,st.final,fin,st.view].join("|");
+  const key=[P.id,st.tour,st.stage,answered(),step,st.final,fin,st.view].join("|");
   if(key===MECH.key)return;MECH.key=key;
   let h=`<p class="lab"><span>Mechanics · the scoring model behind this game</span><span class="stamp2">Illustrative · fictional data</span></p>`;
   // 1. problem profile

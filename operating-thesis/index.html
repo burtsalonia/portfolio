@@ -174,6 +174,12 @@ dialog.princ::backdrop{background:rgba(0,0,0,.45)}
 .princ li{border-top:1px solid var(--ink);padding:10px 0 12px}.princ li b{display:block;font:700 12px var(--mono);margin-bottom:4px}
 .princ li span{font-size:13px;line-height:1.4}.princ .row{display:flex;gap:10px;align-items:center;margin-top:14px}
 @media(max-width:560px){.princ ol{grid-template-columns:1fr}}
+.stbl .rel{font-size:10.5px;font-weight:500;color:var(--mute);margin-top:3px;max-width:230px;line-height:1.4}.stbl .rel .soft{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.stbl tr.top td:nth-last-child(2){color:inherit}.mcard .flip{color:#0B2B4C;border-left:4px solid var(--accent);padding:6px 0 6px 10px;margin-bottom:2px}
+@media(min-width:681px){.scorecard{grid-column:1/-1}}
+@media(min-width:681px) and (max-width:900px){#scoretbl .stbl th,#scoretbl .stbl td{padding:6px 3px}}
+@media(min-width:901px){.stbl .rel{min-width:150px}}
+@media(min-width:1240px){.scorecard{grid-column:span 2}}
 /* phones: Mechanics tables scroll inside their own box, not the page */
 @media(max-width:680px){.mech{grid-template-columns:minmax(0,1fr)}.mech .ctrl{overflow-x:auto}}
 /* Home: back to the portfolio */
@@ -485,11 +491,52 @@ function mechToggle(){
 // per-constraint fit points for an option: 2 = fits, 1 = strained, 0 = breaks
 const INP_STEPS=[1,.5,.25];
 function inpVal(i){if(st.tier[i]<0)return null;const e=MECH.inp[P.id+"|"+i];return e==null?EDGE_NUM[st.tier[i]]:e}
+// Which edges each option relies on: 0 Intent, 1 People, 2 Systems, 3 Data, 4 Handoffs, 5 Constraints.
+// A soft edge lowers only the options that rely on it, so not understanding part of a problem can change which option leads.
+const RELIES={
+ blame:{a:[0,2,3,4],b:[0,1,3],c:[0,2,5]},
+ report:{a:[0,3,4],b:[0,2,5],c:[0,1,2,3]},
+ patchwork:{a:[0,2,5],b:[0,1,2,4],c:[0,1,2]},
+ golive:{a:[0,1,5],b:[0,1,2,4],c:[0,3,5]}};
+const relies=o=>RELIES[P.id][o.id];
+function optU(o){const e=relies(o);return e.reduce((a,i)=>a+(inpVal(i)||0),0)/e.length}
+const pct=x=>Math.round(x*100)+"%";
+function scoreRows(step){return P.options.map(o=>{const pts=P.cons.map((c,k)=>k<step?conPts(o,k):null);
+  const raw=intentPts(o)*MECH.w+pts.reduce((a,v,k)=>a+(v||0)*MECH.cw[k],0),u=optU(o);return {o,pts,raw,u,total:Math.round(raw*u*10)/10}})}
+// Smallest change that puts a different option in front: one step first, then two steps on one number, then two one-step changes.
+function flipMoves(step,size){
+  const m=[],put=(obj,k,v)=>{const had=k in obj,old=obj[k];return [()=>{obj[k]=v},()=>{if(had)obj[k]=old;else delete obj[k]}]};
+  const add=(text,pair)=>m.push({text,on:pair[0],off:pair[1]});
+  P.options.forEach(o=>["I",0,1,2,3,4].forEach(k=>{if(k!=="I"&&k>=step)return;const v=conPts(o,k);[v-size,v+size].forEach(n=>{
+    if(n>=0&&n<=2)add(`${o.name} scores ${n} instead of ${v} on ${k==="I"?"Intent":P.cons[k][0]}`,put(MECH.edits,ek(o,k),n))})}));
+  [MECH.w-size,MECH.w+size].forEach(n=>{if(n>=1&&n<=3)add(`Intent is weighted ×${n} instead of ×${MECH.w}`,put(MECH,"w",n))});
+  for(let k=0;k<step;k++)[MECH.cw[k]-size,MECH.cw[k]+size].forEach(n=>{if(n>=1&&n<=3)add(`${P.cons[k][0]} is weighted ×${n} instead of ×${MECH.cw[k]}`,put(MECH.cw,k,n))});
+  KEYS.forEach((key,i)=>{const v=inpVal(i),a=INP_STEPS.indexOf(v);[a-size,a+size].forEach(n=>{if(v!=null&&INP_STEPS[n]!=null)add(`the ${key} edge is ${INP_STEPS[n]} instead of ${v}`,put(MECH.inp,P.id+"|"+i,INP_STEPS[n]))})});
+  return m;
+}
+function findFlip(step){
+  const now=scoreRows(step).sort((a,b)=>b.total-a.total),lead=now[0];
+  if(now[1].total===lead.total)return {tie:now.filter(x=>x.total===lead.total).map(x=>x.o.name)};
+  const gap=Math.round((lead.total-now[1].total)*10)/10,out={lead:lead.o.name,gap};
+  const check=()=>{const x=scoreRows(step),l=x.find(y=>y.o===lead.o).total,t=x.sort((a,b)=>b.total-a.total)[0];return t.o!==lead.o&&t.total>l?{to:t.o.name,by:t.total-l}:null};
+  const best=(a,b)=>!a||b.by>a.by?b:a;
+  for(const size of [1,2]){let hit=null;flipMoves(step,size).forEach(m=>{m.on();const c=check();m.off();if(c)hit=best(hit,{...c,texts:[m.text]})});if(hit)return {...out,...hit}}
+  let hit=null;const ms=flipMoves(step,1);
+  ms.forEach((m,i)=>{m.on();for(let j=i+1;j<ms.length;j++){ms[j].on();const c=check();ms[j].off();if(c)hit=best(hit,{...c,texts:[m.text,ms[j].text]})}m.off()});
+  return hit?{...out,...hit}:out;
+}
+function flipLine(step){
+  const f=findFlip(step);
+  if(f.tie)return `<b>What would flip it:</b> ${f.tie.join(" and ")} are tied, so any change decides it.`;
+  const head=`<b>What would flip it:</b> ${f.lead} leads by ${f.gap}. `;
+  if(!f.to)return head+`Neither one change nor two small ones would put another option ahead, so the lead is solid.`;
+  return head+(f.texts.length>1?`It takes two small changes to put ${f.to} ahead: ${f.texts.join(", and ")}.`:`The smallest change that puts ${f.to} ahead: ${f.texts[0]}.`);
+}
 function understanding(){let t=0;for(let i=0;i<6;i++)t+=inpVal(i)||0;return t}
 function profTable(){
   const u=understanding(),any=Object.keys(MECH.inp).some(k=>k.startsWith(P.id+"|"));
   $("proftbl").innerHTML=`<div class="prof">${KEYS.map((k,i)=>{const v=inpVal(i);return `<div><span>${k}</span>${v==null?"<b>–</b>":`<button class="cell${MECH.inp[P.id+"|"+i]!=null?" edited":""}" data-i="${i}" aria-label="${k} input ${v}. Click to change.">${v}</button>`}</div>`}).join("")}</div>
-    <p class="note" style="margin:8px 0 0">Understanding = ${u} of 6 = <b>${Math.round(u/6*100)}%</b>. ${st.answers.length<6?"Answered edges appear as you go. ":""}This multiplies every option's total in the scorecard.${any?` <button class="linkbtn dk" id="preset">Reset inputs</button>`:""}</p>`;
+    <p class="note" style="margin:8px 0 0">Understanding = ${u} of 6 = <b>${Math.round(u/6*100)}%</b>. ${st.answers.length<6?"Answered edges appear as you go. ":""}In the scorecard, a soft edge lowers only the options that rely on it.${any?` <button class="linkbtn dk" id="preset">Reset inputs</button>`:""}</p>`;
   $("proftbl").querySelectorAll(".cell[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,v=inpVal(i);
     MECH.inp[P.id+"|"+i]=INP_STEPS[(INP_STEPS.indexOf(v)+1)%3];profTable();if($("scoretbl"))scoreTable();const n=$("proftbl").querySelector(`.cell[data-i="${i}"]`);n&&n.focus()});
   refreshConds();
@@ -513,7 +560,7 @@ function mechRender(){
     <div class="ctrl" id="proftbl"></div></div>`;
   // 2. scorecard
   if(st.stage>=1){
-    h+=`<div class="mcard"><h3>2 · The scoring model: a weighted scorecard</h3><p class="note">Each option earns 0–2 points per constraint once that constraint is in play. Every number in the white box is editable: click a score to cycle 0 → 1 → 2, or a weight to cycle ×1 → ×3. Intent is weighted highest by default because a solution that misses the purpose fails no matter what else it gets right.</p>
+    h+=`<div class="mcard scorecard"><h3>2 · The scoring model: a weighted scorecard</h3><p class="note">Each option earns 0–2 points per constraint once that constraint is in play. Every number in the white box is editable: click a score to cycle 0 → 1 → 2, or a weight to cycle ×1 → ×3. Points are then multiplied by how well you understood the edges that option relies on. Intent is weighted highest by default because a solution that misses the purpose fails no matter what else it gets right.</p>
       <label class="slider ctrl" for="wIntent">Intent weight <b id="wval">×${MECH.w}</b><input type="range" id="wIntent" min="1" max="3" step="1" value="${MECH.w}"></label>
       <div class="cmpw ctrl" id="scoretbl"></div></div>`;
   }
@@ -525,7 +572,7 @@ function mechRender(){
   // 4. honesty card
   if(fin){
     h+=`<div class="mcard honest"><h3>What's real here</h3>
-      <p><b>The scores are my judgment.</b> I chose the weights and point values. They encode how I work, not a law of nature.</p>
+      <p><b>The scores are my judgment.</b> I chose the weights, the point values and which edges each option relies on. They encode how I work, not a law of nature.</p>
       <p><b>The conditions are what I'd actually present.</b> No invented odds: just what has to hold true, how strong each condition looks, and what to watch.</p>
       <p><b>Real prediction needs real outcomes.</b> A predictive model would learn from many past cases with known results. This is a scoring model, and it says so.</p></div>`;
   }
@@ -537,12 +584,12 @@ function mechRender(){
 }
 function scoreTable(){
   const step=stepNow(),cell=(o,k,v)=>`<button class="cell${MECH.edits[ek(o,k)]!=null?" edited":""}" data-o="${o.id}" data-k="${k}" aria-label="${o.name} ${k==="I"?"Intent":P.cons[k][0]} points: ${v}. Click to change.">${v}</button>`;
-  const rows=P.options.map(o=>{const pts=P.cons.map((c,k)=>k<step?conPts(o,k):null);
-    const raw=intentPts(o)*MECH.w+pts.reduce((a,v,k)=>a+(v||0)*MECH.cw[k],0),total=Math.round(raw*understanding()/6*10)/10;return {o,pts,raw,total}});
+  const rows=scoreRows(step);
   const top=Math.max(...rows.map(r=>r.total)),edited=Object.keys(MECH.edits).concat(Object.keys(MECH.inp)).some(k=>k.startsWith(P.id+"|"))||MECH.cw.some(x=>x!==1)||MECH.w!==3;
-  $("scoretbl").innerHTML=`<table class="stbl"><thead><tr><th>Option</th><th>Intent<br><span class="cell w" style="cursor:default">×${MECH.w}</span></th>${P.cons.map((c,k)=>`<th class="${k<step?"":"off"}">${c[0]}<br><button class="cell w" data-w="${k}" aria-label="${c[0]} weight ×${MECH.cw[k]}. Click to change.">×${MECH.cw[k]}</button></th>`).join("")}<th>Points</th><th>× ${Math.round(understanding()/6*100)}%</th></tr></thead><tbody>${
-    rows.map(r=>`<tr class="${r.total===top?"top":""}"><td>${r.o.name}</td><td>${cell(r.o,"I",intentPts(r.o))}</td>${r.pts.map((v,k)=>`<td class="${v==null?"off":""}">${v==null?"–":cell(r.o,k,v)}</td>`).join("")}<td>${r.raw}</td><td><b>${r.total}</b></td></tr>`).join("")}</tbody></table>
-    <p class="note">${step<5?`${step} of 5 constraints in play. Totals grow as each round is played.`:`All 5 constraints in play. Change a number: does the leader change?`}${edited?` <button class="linkbtn dk" id="mreset">Reset to Salonia's values</button>`:""}</p>`;
+  $("scoretbl").innerHTML=`<table class="stbl"><thead><tr><th>Option</th><th>Intent<br><span class="cell w" style="cursor:default">×${MECH.w}</span></th>${P.cons.map((c,k)=>`<th class="${k<step?"":"off"}">${c[0]}<br><button class="cell w" data-w="${k}" aria-label="${c[0]} weight ×${MECH.cw[k]}. Click to change.">×${MECH.cw[k]}</button></th>`).join("")}<th>Points</th><th>Edges it<br>relies on</th><th>Total</th></tr></thead><tbody>${
+    rows.map(r=>`<tr class="${r.total===top?"top":""}"><td>${r.o.name}<div class="rel">Relies on ${relies(r.o).map(i=>`<span class="${inpVal(i)===1?"":"soft"}">${KEYS[i]}</span>`).join(", ")}</div></td><td>${cell(r.o,"I",intentPts(r.o))}</td>${r.pts.map((v,k)=>`<td class="${v==null?"off":""}">${v==null?"–":cell(r.o,k,v)}</td>`).join("")}<td>${r.raw}</td><td>× ${pct(r.u)}</td><td><b>${r.total}</b></td></tr>`).join("")}</tbody></table>
+    <p class="note">${step<5?`${step} of 5 constraints in play. Totals grow as each round is played.`:`All 5 constraints in play. Change a number: does the leader change?`}${edited?` <button class="linkbtn dk" id="mreset">Reset to Salonia's values</button>`:""}</p>
+    <p class="note flip" aria-live="polite">${flipLine(step)}</p>`;
   $("scoretbl").querySelectorAll(".cell[data-o]").forEach(b=>b.onclick=()=>{const o=P.options.find(x=>x.id===b.dataset.o),k=b.dataset.k==="I"?"I":+b.dataset.k;
     MECH.edits[ek(o,k)]=(conPts(o,k)+1)%3;scoreTable();refreshConds();const n=$("scoretbl").querySelector(`.cell[data-o="${o.id}"][data-k="${b.dataset.k}"]`);n&&n.focus()});
   $("scoretbl").querySelectorAll(".cell[data-w]").forEach(b=>b.onclick=()=>{const k=+b.dataset.w;MECH.cw[k]=MECH.cw[k]%3+1;scoreTable();refreshConds();const n=$("scoretbl").querySelector(`.cell[data-w="${k}"]`);n&&n.focus()});
@@ -573,7 +620,7 @@ const CONDS={
 const LV=[["Weak","●○○"],["Medium","●●○"],["Strong","●●●"]];
 function condTable(){
   const o=P.options.find(x=>x.id===st.view)||P.options.find(x=>x.id===st.final)||P.options[0];
-  const U=understanding()/6,soft=KEYS.filter((k,i)=>st.tier[i]>=0&&st.tier[i]!==2);
+  const U=optU(o),soft=KEYS.filter((k,i)=>relies(o).includes(i)&&inpVal(i)!=null&&inpVal(i)<1);
   const rows=CONDS[P.id][o.id].map(([c,watch],i)=>{
     let lv;if(i===0){const ip=intentPts(o);lv=ip>=2&&U>=.75?2:ip>=1&&U>=.5?1:0}else lv=conPts(o,i-1);
     return {c,watch,lv,i,w:i===0?MECH.w:MECH.cw[i-1],tie:i===0?"Intent × understanding":P.cons[i-1][0]}});

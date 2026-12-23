@@ -97,6 +97,7 @@ The goal is to supplement leaders’ judgment, not replace it.
 
 - `index.html` and `style.css`: the home page. To add work, copy one `<a class="card">` block and change its link and text.
 - `sixth-dashboard/`: a finished copy of the app. The working source is kept elsewhere.
+- `operating-thesis/`: The Operating Thesis in Practice, a playable set of fictional work problems. One page, with its shapes drawn by three.js.
 
 The site has no tracking and no sign-in. The app keeps your work in your own browser and loads its typeface from Google Fonts.
 

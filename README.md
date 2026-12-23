@@ -102,5 +102,3 @@ The goal is to supplement leaders’ judgment, not replace it.
 The site has no tracking and no sign-in. The app keeps your work in your own browser and loads its typeface from Google Fonts.
 
 Home Assistant, Dark Reader, Homebrew and Mastodon are not involved in this site and don’t endorse it. Their names belong to their owners.
-
-Copyright Salonia Burt. All rights reserved.

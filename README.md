@@ -33,7 +33,7 @@ Picture a product with five overview dashboards. People skip them, open the deta
 6. **See what it would take.** The path shows a range for effort, cost, time and staffing, based on what similar past projects really took. With fewer than three similar projects, it says there isn’t enough history.
 7. **Save it and keep watching.** When current data crosses the goal or threshold a decision depends on, the decision is flagged.
 
-Fixed rules do the counting and choose the path. AI is used only to read a request and find related evidence, and any quote that doesn’t match its source word for word is dropped. **This public copy doesn’t call an AI model.** Its sample workspaces offer 34 ideas with readings prepared in advance, and there’s no box for typing your own. If you import your own data, you can type a request, but it’s only matched by shared words, so results are rougher.
+Fixed rules do the counting and choose the path. AI is used only to read a request and find related evidence, and any quote that doesn’t match its source word for word is dropped. **This public copy doesn’t call an AI model.** Its sample workspaces offer 42 ideas with readings prepared in advance, and there’s no box for typing your own. If you import your own data, you can type a request, but it’s only matched by shared words, so results are rougher.
 
 ## How past decisions are judged
 
@@ -52,16 +52,31 @@ The app keeps each decision with what it relied on, checks that against today’
 
 Improvement programs often come back under a new name without anyone asking why the last one faded. The app matches them by goal, then asks what’s different this time. A real answer leads to a small trial.
 
-## Four real projects
+## Six real projects
 
-One workspace is a fictional booking company with made-up people and data. The other four use public data from open-source projects, saved on December 22 and 23, 2026.
+One workspace is a fictional booking company with made-up people and data. The other six use public data from open-source projects, saved on December 22 and 23, 2026.
 
+- **GitLab, release times:** it said too few people used Visual Reviews, a settings page and design uploads, but gave no numbers. For Facebook sign-in it did, fewer than 0.1%, so anyone can check that call.
+- **Blender, release times:** work on Vulkan, a newer way to draw graphics, began in 2022. It stopped being experimental in July 2025, and is now the default on Windows and Linux.
 - **Home Assistant, good records:** its Supervised install method fell below 5% of counted installations by January 2024. The project ended support in May 2025, about 17 months later. A watch set at 5% would have raised it sooner.
 - **Dark Reader, few records:** ratings of one or two stars on Firefox rose from 14% to 25% in spring 2026, and many reviews mentioned slow pages. For a request to make it faster, GitHub issues alone show 5 people asking. Adding reviews brings that to 23.
 - **Homebrew, published install counts:** it stopped making ready-made packages for Intel Macs in September 2026, and people still ask for them back. Intel Macs fell from 40% of installs in July 2023 to 11% now, so that decision is still valid.
 - **Mastodon, clear reasons but no feature usage:** it refused quote posts in 2018 because people used them to pile on. In 2025 it built them, with controls that answer that worry.
 
-These projects don’t publish hours or costs, so their estimates count merged code changes, contributors and weeks from GitHub instead. Four of their 16 prepared ideas have enough similar work to estimate. The other 12 say they don’t.
+### How long features took
+
+GitLab and Blender publish enough to tie code changes to a release, so the app shows two times for each of 19 features. Both start at the first merged code change.
+
+| Project | Features | Typical time to develop | Typical time to release | Shortest and longest to release |
+| --- | --- | --- | --- | --- |
+| GitLab | 10 | 26 weeks | 27 weeks | 7 weeks (inputs for whole pipelines), 64 weeks (new merge request homepage) |
+| Blender | 9 | 16 weeks | 28 weeks | 12 weeks (asset shelf), 141 weeks (Vulkan graphics) |
+
+- **To develop:** from the first to the last merged change before release.
+- **To release:** from the first merged change to release day.
+- **What’s missing:** changes are found by title, so some are missed. Planning, and work before the first merged change, isn’t counted.
+
+None of the six projects publishes hours or costs by feature, so their estimates use code changes, contributors and weeks instead. Six of their 24 prepared ideas have enough similar work to estimate. The other 18 say they don’t.
 
 I chose the levels being watched, such as 5% for Home Assistant, with the outcome already known. Requests and reasons are summaries that link to their sources. Reasons the projects didn’t state are marked “Inferred.”
 
@@ -78,11 +93,11 @@ The goal is to supplement leaders’ judgment, not replace it.
 
 | Check | Status on December 23, 2026 |
 | --- | --- |
-| The path changes sensibly as answers change, and can be “build” | Passes in automated tests on the 34 prepared ideas |
+| The path changes sensibly as answers change, and can be “build” | Passes in automated tests on the 42 prepared ideas |
 | Estimates match the records behind them, and stop below three similar projects | Passes in automated tests. Tidewell’s effort numbers are made up |
 | Invented sources and altered quotes are dropped | Passes in automated tests |
 | Old, failed and held-back data are handled correctly | Passes in automated tests, with simulated failures |
-| Every screen works from phone to desktop | 131 screens pass at eight simulated sizes, not yet on physical devices |
+| Every screen works from phone to desktop | 165 screens pass at eight simulated sizes, not yet on physical devices |
 | AI finds the right evidence for a brand-new request | Not tested |
 
 **Pending build:** live connections to company tools, scheduled refreshes, shared workspaces, real accounts and alerts outside the app.

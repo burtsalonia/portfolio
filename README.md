@@ -27,9 +27,9 @@ Picture a product with five overview dashboards. People skip them, open the deta
 
 1. **Connect what the team knows.** Features, past decisions, company history, customer notes and support messages. You can import your own as CSV files, and view or export every record.
 2. **Pick or describe what you’d like to create.** The public copy offers prepared ideas to choose from. With your own data, you describe it in your own words.
-3. **See what’s already there.** How many customers ask and how often, how much current tools are used, and ways to improve that use without development.
-4. **Answer a few questions.** It asks only what could change the path.
-5. **Get a path forward.** Use what exists, improve it, build small, test first, learn more, or keep an earlier decision. Each path says what the numbers mean, what happens if you follow it and what happens if you don’t.
+3. **Get a path forward first.** Use what exists, improve it, build small, test first, learn more, or keep an earlier decision. The path is at the top of the page, with next steps, what the numbers mean and what happens either way.
+4. **Answer a question if it helps.** Questions are optional, and only ones that could change the path are asked.
+5. **Check the evidence.** Below the path: what was decided before, how many customers ask and how often, and how much current tools are used.
 6. **Save it and keep watching.** When current data crosses the goal or threshold a decision depends on, the decision is flagged.
 
 Fixed rules do the counting and choose the path. AI is used only to read a request and find related evidence, and any quote that doesn’t match its source word for word is dropped. **This public copy doesn’t call an AI model.** Its sample workspaces offer 34 ideas with readings prepared in advance, and there’s no box for typing your own. If you import your own data, you can type a request, but it’s only matched by shared words, so results are rougher.
@@ -78,7 +78,7 @@ The goal is to supplement leaders’ judgment, not replace it.
 | The path changes sensibly as answers change, and can be “build” | Passes in automated tests on the 34 prepared ideas |
 | Invented sources and altered quotes are dropped | Passes in automated tests |
 | Old, failed and held-back data are handled correctly | Passes in automated tests, with simulated failures |
-| Every screen works from phone to desktop | 167 screens pass at eight simulated sizes, not yet on physical devices |
+| Every screen works from phone to desktop | 131 screens pass at eight simulated sizes, not yet on physical devices |
 | AI finds the right evidence for a brand-new request | Not tested |
 
 **Pending build:** live connections to company tools, scheduled refreshes, shared workspaces, real accounts and alerts outside the app.

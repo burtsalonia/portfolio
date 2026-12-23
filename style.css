@@ -1,12 +1,12 @@
 /* Theme: black, white and one light gray. Orange is the only accent, for links and small marks, never a background. */
 :root{--ink:#111;--soft:#595959;--line:#d9d9d9;--paper:#fff;--wash:#f4f4f2;--hot:#f04b00;--hot-ink:#b83a00}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:60px}body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(18px,4vw,48px)}
 a{color:inherit;text-underline-offset:4px}a:hover{color:var(--hot-ink)}:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:12px;z-index:2}
 h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}p{margin:0;text-wrap:pretty}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:18px;align-items:center}.top a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}.name{font-weight:700}.top nav{display:flex;flex-wrap:wrap;gap:0 22px}.top nav a:hover{text-decoration:underline}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:8px;align-items:center}.bar{position:sticky;top:0;z-index:1;background:var(--paper);border-bottom:1px solid var(--line)}.top nav{margin-left:auto}.top a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}.name{font-weight:700}.top nav{display:flex;flex-wrap:wrap;gap:0 22px}.top nav a:hover{text-decoration:underline}
 .hero{padding-block:clamp(40px,8vw,104px) clamp(36px,5vw,64px)}h1{font-size:clamp(38px,6.6vw,88px);letter-spacing:-.045em;line-height:1;max-width:17ch}.hero>p{font-size:clamp(18px,2vw,24px);line-height:1.4;max-width:38em;margin-top:28px}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:clamp(36px,5vw,64px) 0 0;border-top:3px solid var(--ink);padding-top:18px}.facts div{display:flex;flex-direction:column;justify-content:space-between;gap:6px}.facts dd{margin:0;font-size:clamp(24px,3.4vw,44px);font-weight:700;letter-spacing:-.04em;line-height:1.05}.facts dt{color:var(--soft);font-size:16px}
 /* Sections alternate black and gray bands. Text sits on white containers inside them. */
@@ -34,3 +34,5 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;pa
 .play{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;margin-top:44px;padding:22px 24px;background:var(--ink);color:#fff;text-decoration:none}.play:hover{color:#fff}.play b{font-size:24px;letter-spacing:-.02em}.play .go{color:#fff;align-self:auto}.play:hover .go{text-decoration-thickness:3px}
 .part-row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 24px}.part-row .part{margin:0}.btn{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}.btn:hover{background:var(--hot-ink);color:#fff}
 #brief{margin-top:24px}#brief ul{margin:0;padding-left:20px}#brief li{margin:0 0 8px}#brief li::marker{color:var(--hot)}.more{margin-top:28px}.more a{display:inline-flex;align-items:center;min-height:44px}
+/* Phones: the name scrolls away and the section links stay. */
+@media(max-width:560px){.bar{top:-52px}html{scroll-padding-top:52px}.top{padding-block:4px;gap:0 24px}.name,.out{min-height:48px!important}.top nav{order:3;flex:1 0 100%;margin:0;justify-content:space-between;gap:0 10px}}

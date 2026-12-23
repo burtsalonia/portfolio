@@ -29,11 +29,21 @@ Picture a product with five overview dashboards. People skip them, open the deta
 2. **Pick or describe what you’d like to create.** The public copy offers prepared ideas to choose from. With your own data, you describe it in your own words.
 3. **Get a path forward first.** Use what exists, improve it, build small, test first, learn more, or keep an earlier decision. The path is at the top of the page, with next steps, what the numbers mean and what happens either way.
 4. **Answer a question if it helps.** Questions are optional, and only ones that could change the path are asked.
-5. **Check the evidence.** Below the path: what was decided before, how many customers ask and how often, and how much current tools are used.
-6. **See what it would take.** The path shows a range for effort, cost, time and staffing, based on what similar past projects really took. With fewer than three similar projects, it says there isn’t enough history.
+5. **Check the evidence.** Below the path: what was decided before, how many customers ask and how recently, and how much current tools are used.
+6. **See what it would take.** The path shows a range for effort, cost, time and staffing, based on what similar past projects really took. Each similar project comes with the reason it’s comparable. With fewer than three, it says there isn’t enough history.
 7. **Save it and keep watching.** When current data crosses the goal or threshold a decision depends on, the decision is flagged.
 
 Fixed rules do the counting and choose the path. AI is used only to read a request and find related evidence, and any quote that doesn’t match its source word for word is dropped. **This public copy doesn’t call an AI model.** Its sample workspaces offer 46 ideas with readings prepared in advance, and there’s no box for typing your own. If you import your own data, you can type a request, but it’s only matched by shared words, so results are rougher.
+
+## Old demand isn’t current demand
+
+GitLab and GitHub issues show when each vote was cast, so the app can tell the two apart:
+
+| Request | All votes | Last 12 months | What the app says |
+| --- | --- | --- | --- |
+| GitLab: choose which runner takes a job first | 1,259 | 49 | Check the need is still there |
+| Homebrew: ask before counting installs | 120 | 0 | Check the need is still there |
+| Mastodon: choose who can reply | 1,116 | 177 | Build a small first version |
 
 ## How past decisions are judged
 
@@ -68,24 +78,25 @@ One workspace is a fictional booking company with made-up people and data. The o
 
 GitLab, Blender and Python publish enough to tie code changes to a release, so the app shows two times for each of 30 features. Both start at the first merged code change.
 
-| Project | Features | Typical time to develop | Typical time to release | Shortest and longest to release |
+| Project | Features | Typical observed development window | Typical time to release | Shortest and longest to release |
 | --- | --- | --- | --- | --- |
 | GitLab | 10 | 26 weeks | 27 weeks | 7 weeks (inputs for whole pipelines), 64 weeks (new merge request homepage) |
 | Blender | 9 | 16 weeks | 28 weeks | 12 weeks (asset shelf), 141 weeks (Vulkan graphics) |
 | Python | 11 | 14 weeks | 33 weeks | 23 weeks (template strings, Zstandard compression), 72 weeks (deferred annotations) |
 
-- **To develop:** from the first to the last merged change before release.
+- **Observed development window:** from the first to the last merged change before release. Work may have started before the first merge, so this isn’t total development time.
 - **To release:** from the first merged change to release day.
 - **From proposal to release:** Python also dates each written proposal. Counting from there, the typical feature took 53 weeks. Many were nearly finished when first merged, so this is the fuller measure.
 - **What’s missing:** GitLab and Blender changes are found by title, so some are missed. Python’s are found by issue number. Planning, and work before the first merged change, isn’t counted.
 
-None of the seven projects publishes hours or costs by feature, so their estimates use code changes, contributors and weeks instead. Eight of their 28 prepared ideas have enough similar work to estimate. The other 20 say they don’t.
+None of the seven projects publishes hours or costs by feature, so their estimates use code changes, historical contributors and weeks instead. Contributors aren’t full-time staff, so 12 contributors doesn’t mean a team of 12. Eight of their 28 prepared ideas have enough similar work to estimate. The other 20 say they don’t.
 
 I chose the levels being watched, such as 5% for Home Assistant, with the outcome already known. Requests and reasons are summaries that link to their sources. Reasons the projects didn’t state are marked “Inferred.”
 
 ## Keeping it trustworthy
 
 - **Health checks:** each source has a refresh schedule, an age limit and a delay for new records, so a release that’s reverted and patched doesn’t count. If a refresh fails, the page shows which decisions depend on it and how to fix it.
+- **Current demand:** only requests and votes from the last 12 months can meet the threshold. If an idea has enough demand only because of older votes, the app says to check the need is still there before building. When a source doesn’t date its votes, the app says so.
 - **Controls:** each team sets how much demand is enough to build, such as 1 large account or 5 of any size. Before a change is saved, the app shows which requests it would affect.
 - **Principles:** teams list and rank what they’ve agreed to. Principles inform a path but never override the evidence.
 - **Change history:** every change shows who made it, their role, the setting before and after, and why. Changes by anyone but the page’s owner wait for approval.
@@ -97,6 +108,7 @@ The goal is to supplement leaders’ judgment, not replace it.
 | Check | Status on December 23, 2026 |
 | --- | --- |
 | The path changes sensibly as answers change, and can be “build” | Passes in automated tests on the 46 prepared ideas |
+| Old votes alone never lead to building | Passes in automated tests |
 | Estimates match the records behind them, and stop below three similar projects | Passes in automated tests. Tidewell’s effort numbers are made up |
 | Invented sources and altered quotes are dropped | Passes in automated tests |
 | Old, failed and held-back data are handled correctly | Passes in automated tests, with simulated failures |
@@ -109,6 +121,7 @@ The goal is to supplement leaders’ judgment, not replace it.
 
 - **An export alone isn’t a sign of unmet need.** It could be routine reporting. It should count as a workaround only when people do extra work on it, such as matching rows by hand.
 - **One large account or five of any size is enough demand to build.** That’s a starting judgment, not data, and each team can change it.
+- **Demand counts as current for 12 months.** That’s a starting judgment too. A slower-moving product may need longer.
 - **Three similar projects are enough for a rough range.** Three is a starting judgment too. The range shows what past work took and doesn’t adjust for a new team or tool.
 - **A path is easier to accept than a “no.”** If the app still feels like a gatekeeper, product leaders will go around it.
 - **One number can tell you whether a decision still holds.** Some decisions rest on several reasons, and this version watches only one.

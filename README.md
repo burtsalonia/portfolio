@@ -1,0 +1,105 @@
+# Salonia Burt: portfolio
+
+Selected work, how I think through problems, and a career summary: **[burtsalonia.github.io/portfolio](https://burtsalonia.github.io/portfolio/)**
+
+The main project is The Sixth Dashboard. Its product brief is below.
+
+---
+
+# The Sixth Dashboard: product brief
+
+**[Open the app](https://burtsalonia.github.io/portfolio/sixth-dashboard/)** · December 23, 2026 · I set the problem, product direction and rules, and built it with Claude Code.
+
+[![The Sixth Dashboard on Homebrew’s data. A chart shows Intel Macs falling from 40% to 11% of installs, which supports a past decision.](sixth-dashboard/preview.jpg)](https://burtsalonia.github.io/portfolio/sixth-dashboard/)
+
+**The Sixth Dashboard is observability for product decisions.** It checks a new idea against what a team already knows, suggests a path forward, then watches whether that decision still holds up.
+
+## Problem
+
+**When a product keeps adding versions of the same thing, the team hasn’t agreed on what problem it solves.** Each new version sounds like demand (“customers want better visibility”), so it gets approved.
+
+Picture a product with five overview dashboards. People skip them, open the detail page for a single item and export its data to a spreadsheet. The dashboards show what is generally important, not what people need to see. Should the team build a sixth?
+
+- **User:** a product leader with an idea to look into, their own or someone else’s.
+- **Promise:** before you build, see who has asked, what already exists and what to try first. Afterward, know when the decision stops holding up.
+
+## What it does
+
+1. **Connect what the team knows.** Features, past decisions, company history, customer notes and support messages. You can import your own as CSV files, and view or export every record.
+2. **Describe what you’d like to create.** Use your own words, with no form to fill in.
+3. **See what’s already there.** How many customers ask and how often, how much current tools are used, and ways to improve that use without development.
+4. **Answer a few questions.** It asks only what could change the path.
+5. **Get a path forward.** Use what exists, improve it, build small, test first, learn more, or keep an earlier decision. Each path says what the numbers mean, what happens if you follow it and what happens if you don’t.
+6. **Save it and keep watching.** When current data crosses the goal or threshold a decision depends on, the decision is flagged.
+
+Fixed rules do the counting and choose the path. AI is used only to read a request and find related evidence, and any quote that doesn’t match its source word for word is dropped. **This public copy doesn’t call an AI model.** Its 34 example requests use readings prepared in advance, and anything you type is matched by its words, so results are rougher.
+
+## How past decisions are judged
+
+A decision can be sound when it’s made and wrong ten years later. A team of five is right to patch what breaks and keep moving. At 100 people, the same company may be right to split its code into services. Calling the first choice “legacy” throws away the reason it was made.
+
+The app keeps each decision with what it relied on, checks that against today’s numbers and gives it one label:
+
+| Label | Meaning |
+| --- | --- |
+| Valid | What it relied on is still true, even if the style looks old |
+| Outdated | It was right at the time, but what it relied on has changed |
+| Fell short | It didn’t reach its own goal, or didn’t stay there |
+| Retry | It faded before, but what it lacked is now in place |
+| Watching | It’s too early to tell |
+| Untracked | Nothing was recorded that could be checked |
+
+Improvement programs often come back under a new name without anyone asking why the last one faded. The app matches them by goal, then asks what’s different this time. A real answer leads to a small trial.
+
+## Four real projects
+
+One workspace is a fictional booking company with made-up people and data. The other four use public data from open-source projects, saved on December 22 and 23, 2026.
+
+- **Home Assistant, good records:** its Supervised install method fell below 5% of counted installations by January 2024. The project ended support in May 2025, about 17 months later. A watch set at 5% would have raised it sooner.
+- **Dark Reader, few records:** ratings of one or two stars on Firefox rose from 14% to 25% in spring 2026, and many reviews mentioned slow pages. For a request to make it faster, GitHub issues alone show 5 people asking. Adding reviews brings that to 23.
+- **Homebrew, published install counts:** it stopped making ready-made packages for Intel Macs in September 2026, and people still ask for them back. Intel Macs fell from 40% of installs in July 2023 to 11% now, so that decision is still valid.
+- **Mastodon, clear reasons but no feature usage:** it refused quote posts in 2018 because people used them to pile on. In 2025 it built them, with controls that answer that worry.
+
+I chose the levels being watched, such as 5% for Home Assistant, with the outcome already known. Requests and reasons are summaries that link to their sources. Reasons the projects didn’t state are marked “Inferred.”
+
+## Keeping it trustworthy
+
+- **Health checks:** each source has a refresh schedule, an age limit and a delay for new records, so a release that’s reverted and patched doesn’t count. If a refresh fails, the page shows which decisions depend on it and how to fix it.
+- **Controls:** each team sets how much demand is enough to build, such as 1 large account or 5 of any size. Before a change is saved, the app shows which requests it would affect.
+- **Principles:** teams list and rank what they’ve agreed to. Principles inform a path but never override the evidence.
+- **Change history:** every change shows who made it, their role, the setting before and after, and why. Changes by anyone but the page’s owner wait for approval.
+
+The goal is to supplement leaders’ judgment, not replace it.
+
+## What’s tested, and what isn’t
+
+| Check | Status on December 23, 2026 |
+| --- | --- |
+| The path changes sensibly as answers change, and can be “build” | Passes in automated tests on the 34 example requests |
+| Invented sources and altered quotes are dropped | Passes in automated tests |
+| Old, failed and held-back data are handled correctly | Passes in automated tests, with simulated failures |
+| Every screen works from phone to desktop | 104 screens pass at eight simulated sizes, not yet on physical devices |
+| AI finds the right evidence for a brand-new request | Not tested |
+| Three product people use it unaided, and can explain the path within two minutes | Not started |
+
+**Not built:** live connections to company tools, scheduled refreshes, shared workspaces, real accounts and alerts outside the app.
+
+## Assumptions to challenge
+
+- **An export alone isn’t a sign of unmet need.** It could be routine reporting. It should count as a workaround only when people do extra work on it, such as matching rows by hand.
+- **One large account or five of any size is enough demand to build.** That’s a starting judgment, not data, and each team can change it.
+- **A path is easier to accept than a “no.”** If the app still feels like a gatekeeper, product leaders will go around it.
+- **One number can tell you whether a decision still holds.** Some decisions rest on several reasons, and this version watches only one.
+
+---
+
+## About this repository
+
+- `index.html` and `style.css`: the home page. To add work, copy one `<a class="card">` block and change its link and text.
+- `sixth-dashboard/`: a finished copy of the app. The working source is kept elsewhere.
+
+The site has no tracking and no sign-in. The app keeps your work in your own browser and loads its typeface from Google Fonts.
+
+Home Assistant, Dark Reader, Homebrew and Mastodon are not involved in this site and don’t endorse it. Their names belong to their owners.
+
+Copyright Salonia Burt. All rights reserved.

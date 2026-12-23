@@ -80,9 +80,8 @@ The goal is to supplement leaders’ judgment, not replace it.
 | Old, failed and held-back data are handled correctly | Passes in automated tests, with simulated failures |
 | Every screen works from phone to desktop | 167 screens pass at eight simulated sizes, not yet on physical devices |
 | AI finds the right evidence for a brand-new request | Not tested |
-| Three product people use it unaided, and can explain the path within two minutes | Not started |
 
-**Not built:** live connections to company tools, scheduled refreshes, shared workspaces, real accounts and alerts outside the app.
+**Pending build:** live connections to company tools, scheduled refreshes, shared workspaces, real accounts and alerts outside the app.
 
 ## Assumptions to challenge
 

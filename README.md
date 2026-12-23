@@ -58,6 +58,7 @@ The app keeps each decision with what it relied on, checks that against today’
 | Fell short | It didn’t reach its own goal, or didn’t stay there |
 | Retry | It faded before, but what it lacked is now in place |
 | Watching | It’s too early to tell |
+| Time to check | Someone has to say whether it’s out, or whether it’s working |
 | Untracked | Nothing was recorded that could be checked |
 
 Improvement programs often come back under a new name without anyone asking why the last one faded. The app matches them by goal, then asks what’s different this time. A real answer leads to a small trial.
@@ -96,6 +97,7 @@ I chose the levels being watched, such as 5% for Home Assistant, with the outcom
 ## Keeping it trustworthy
 
 - **Health checks:** each source has a refresh schedule, an age limit and a delay for new records, so a release that’s reverted and patched doesn’t count. If a refresh fails, the page shows which decisions depend on it and how to fix it.
+- **Review dates:** the 30-day check starts when people get the feature, not when it was decided. A decision to build starts with an expected release date, taken from the middle of at least three similar projects. If that date passes, the app asks whether it’s out. A late release moves the check with it.
 - **Current demand:** only requests and votes from the last 12 months can meet the threshold. If an idea has enough demand only because of older votes, the app says to check the need is still there before building. When a source doesn’t date its votes, the app says so.
 - **Controls:** each team sets how much demand is enough to build, such as 1 large account or 5 of any size. Before a change is saved, the app shows which requests it would affect.
 - **Principles:** teams list and rank what they’ve agreed to. Principles inform a path but never override the evidence.
@@ -108,11 +110,12 @@ The goal is to supplement leaders’ judgment, not replace it.
 | Check | Status on December 23, 2026 |
 | --- | --- |
 | The path changes sensibly as answers change, and can be “build” | Passes in automated tests on the 46 prepared ideas |
+| Checks count from release, and a late release moves them | Passes in automated tests |
 | Old votes alone never lead to building | Passes in automated tests |
 | Estimates match the records behind them, and stop below three similar projects | Passes in automated tests. Tidewell’s effort numbers are made up |
 | Invented sources and altered quotes are dropped | Passes in automated tests |
 | Old, failed and held-back data are handled correctly | Passes in automated tests, with simulated failures |
-| Every screen works from phone to desktop | 182 screens pass at eight simulated sizes, not yet on physical devices |
+| Every screen works from phone to desktop | 184 screens pass at eight simulated sizes, not yet on physical devices |
 | AI finds the right evidence for a brand-new request | Not tested |
 
 **Pending build:** live connections to company tools, scheduled refreshes, shared workspaces, real accounts and alerts outside the app.

@@ -12,7 +12,7 @@ The main project is The Sixth Dashboard. Its product brief is below.
 
 [![The Sixth Dashboard on Homebrew’s data. A chart shows Intel Macs falling from 40% to 11% of installs, which supports a past decision.](sixth-dashboard/preview.jpg)](https://burtsalonia.github.io/portfolio/sixth-dashboard/)
 
-**The Sixth Dashboard is observability for product decisions.** It checks a new idea against what a team already knows, suggests a path forward, then watches whether that decision still holds up.
+**The Sixth Dashboard is a product decision observability platform that evaluates proposed features against customer demand, existing capabilities and historical decisions—then continuously monitors whether those decisions remain valid.**
 
 ## Problem
 
